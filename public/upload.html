@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Document Upload</title>
+<style>
+body{
+font-family:Arial;
+background:#0f172a;
+padding:40px;
+color:white;
+}
+
+.form-box{
+max-width:700px;
+margin:auto;
+background:#1e293b;
+padding:30px;
+border-radius:15px;
+}
+
+input{
+width:100%;
+padding:12px;
+margin:10px 0;
+}
+
+button{
+width:100%;
+padding:12px;
+background:#4f46e5;
+color:white;
+border:none;
+cursor:pointer;
+}
+
+#msg{
+margin-top:15px;
+font-weight:bold;
+}
+</style>
+</head>
+<body>
+
+<div class="form-box">
+
+<h2>Upload Documents</h2>
+
+<form id="uploadForm" enctype="multipart/form-data">
+
+<input type="email" name="email" placeholder="Student Email" required>
+
+<label>Photo</label>
+<input type="file" name="photo">
+
+<label>Aadhaar</label>
+<input type="file" name="aadhaar">
+
+<label>10th Marksheet</label>
+<input type="file" name="marksheet10">
+
+<label>12th Marksheet</label>
+<input type="file" name="marksheet12">
+
+<label>Signature</label>
+<input type="file" name="signature_file">
+
+<button type="submit">
+Upload Documents
+</button>
+
+</form>
+
+<p id="msg"></p>
+
+</div>
+
+<script>
+document.getElementById("uploadForm")
+.addEventListener("submit", async function(e){
+
+e.preventDefault();
+
+const formData = new FormData(this);
+
+const response = await fetch("/upload-documents",{
+method:"POST",
+body:formData
+});
+
+const result = await response.json();
+
+document.getElementById("msg").innerHTML =
+result.message;
+
+});
+</script>
+
+</body>
+</html>

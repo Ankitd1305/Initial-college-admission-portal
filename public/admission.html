@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Admission Form</title>
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Segoe UI,sans-serif;
+}
+
+body{
+background:linear-gradient(135deg,#4f46e5,#7c3aed,#06b6d4);
+padding:40px;
+}
+
+.form-box{
+max-width:900px;
+margin:auto;
+background:rgba(255,255,255,.12);
+backdrop-filter:blur(15px);
+padding:30px;
+border-radius:20px;
+color:white;
+}
+
+h1{
+text-align:center;
+margin-bottom:20px;
+}
+
+.grid{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:15px;
+}
+
+input,select,textarea{
+width:100%;
+padding:12px;
+border:none;
+border-radius:10px;
+margin-top:5px;
+}
+
+textarea{
+height:100px;
+}
+
+button{
+width:100%;
+padding:15px;
+margin-top:20px;
+border:none;
+border-radius:10px;
+background:white;
+color:#4f46e5;
+font-weight:bold;
+cursor:pointer;
+}
+
+#msg{
+margin-top:15px;
+text-align:center;
+font-weight:bold;
+}
+</style>
+</head>
+<body>
+
+<div class="form-box">
+
+<h1>College Admission Form</h1>
+
+<form id="admissionForm">
+
+<div class="grid">
+
+<input type="text" id="student_name" placeholder="Student Name" required>
+
+<input type="text" id="father_name" placeholder="Father Name" required>
+
+<input type="text" id="mother_name" placeholder="Mother Name" required>
+
+<input type="date" id="dob" required>
+
+<select id="gender">
+<option>Male</option>
+<option>Female</option>
+<option>Other</option>
+</select>
+
+<input type="text" id="blood_group" placeholder="Blood Group">
+
+<input type="text" id="phone" placeholder="Phone Number">
+
+<input type="email" id="email" placeholder="Email">
+
+<select id="course">
+<option>BCA</option>
+<option>BBA</option>
+<option>B.Tech</option>
+<option>B.Com</option>
+<option>BA</option>
+<option>B.Sc</option>
+</select>
+
+</div>
+
+<textarea id="address" placeholder="Address"></textarea>
+
+<button type="submit">
+Submit Admission Form
+</button>
+
+</form>
+
+<div id="msg"></div>
+
+</div>
+
+<script>
+
+document.getElementById("admissionForm")
+.addEventListener("submit",async(e)=>{
+
+e.preventDefault();
+
+const data={
+student_name:student_name.value,
+father_name:father_name.value,
+mother_name:mother_name.value,
+dob:dob.value,
+gender:gender.value,
+blood_group:blood_group.value,
+phone:phone.value,
+email:email.value,
+course:course.value,
+address:address.value
+};
+
+const res=await fetch("/admission",{
+method:"POST",
+headers:{
+"Content-Type":"application/json"
+},
+body:JSON.stringify(data)
+});
+
+const result=await res.json();
+
+document.getElementById("msg").innerHTML=result.message;
+
+});
+
+</script>
+
+</body>
+</html>
